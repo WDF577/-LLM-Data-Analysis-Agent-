@@ -50,7 +50,7 @@
 ## 🚀 快速开始
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB>/datapilot.git
+git clone https://github.com/WDF577/-LLM-Data-Analysis-Agent-.git
 cd datapilot
 
 python -m venv .venv
