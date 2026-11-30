@@ -20,8 +20,9 @@ _runs/
 .env
 .env.local
 
-# 编辑器 / 系统
-.idea/
+# 编辑器 / 系统（只共享 runConfigurations，其余 IDE 状态不入库）
+.idea/*
+!.idea/runConfigurations/
 .vscode/
 .DS_Store
 Thumbs.db
