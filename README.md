@@ -18,6 +18,16 @@
 
 ---
 
+## 🎬 先看它跑起来
+
+![DataPilot 演示：一条命令从 CSV 到图表与 Word 报告](docs/images/demo.gif)
+
+<sub>上面这段是 `datapilot demo` 的**真实运行日志**逐行回放（5 轮 / 5 张图 / 34.7 秒，DeepSeek 驱动），
+末尾三张图就是这次运行真实生成的产物。GIF 由 `scripts/make_demo_gif.py` 从日志重新渲染，可随时更新：
+`python scripts/make_demo_gif.py --log logs/demo-real.txt --out docs/images/demo.gif`。</sub>
+
+---
+
 ## ✨ 它解决什么问题
 
 让 AI 直接"说"结论不可靠，让 AI "写代码算"才可靠。但把 LLM 接到 Python 执行器上有四个工程难题：

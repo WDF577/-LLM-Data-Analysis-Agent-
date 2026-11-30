@@ -47,7 +47,9 @@
 - Dockerfile（多阶段 + 预装 Noto CJK 解决中文方块）。
 - GitHub Actions：Ubuntu + Windows × Python 3.9–3.12 矩阵，跑测试 + 真实 demo 冒烟。
 - 29 个 pytest 用例：安全策略、协议解析、端到端产物、报告结构、CLI 退出码、会话命名。
-- 文档：README（架构/优化点/与原版对比）、PyCharm 指南、18 条需求模板、简历文案、面试问答。
+- 文档：README（架构/优化点/与原版对比）、PyCharm 指南、18 条需求模板、简历文案、面试问答、演示 GIF 脚本。
+- 演示素材：\scripts/make_demo_gif.py\ 把真实运行日志渲染成 GIF（打字机效果 + 真实图表卡片 + 产物目录树），
+  改代码后可一键重生成，无需重新录屏。
 
 ### 🐞 修复的关键问题
 
