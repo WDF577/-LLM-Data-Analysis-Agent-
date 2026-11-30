@@ -13,6 +13,7 @@ venv/
 
 # 分析产物
 outputs/
+outputs*/
 _runs/
 
 # 环境变量与密钥
