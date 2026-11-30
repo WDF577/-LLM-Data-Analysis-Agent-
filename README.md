@@ -6,10 +6,15 @@
 <p align="left">
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-blue.svg">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-green.svg">
+  <a href="https://github.com/WDF577/-LLM-Data-Analysis-Agent-/actions"><img alt="ci" src="https://img.shields.io/badge/CI-GitHub%20Actions-blue.svg"></a>
   <img alt="tests" src="https://img.shields.io/badge/tests-29%20passed-brightgreen.svg">
   <img alt="llm" src="https://img.shields.io/badge/LLM-OpenAI%20compatible-orange.svg">
   <img alt="offline" src="https://img.shields.io/badge/runs%20without%20API%20key-yes-success.svg">
 </p>
+
+<!-- CI 首次跑绿后，把上面那行 ci 徽章换成动态版本：
+<a href="https://github.com/WDF577/-LLM-Data-Analysis-Agent-/actions"><img alt="ci" src="https://github.com/WDF577/-LLM-Data-Analysis-Agent-/actions/workflows/ci.yml/badge.svg"></a>
+-->
 
 ---
 
@@ -276,6 +281,7 @@ docker run --rm -v "$PWD:/data" -e DATAPILOT_API_KEY=sk-xxx datapilot \
 
 - 思路与初版实现来自 [li-xiu-qi/data_analysis_agent](https://github.com/li-xiu-qi/data_analysis_agent)（MIT）。
 - 本项目为 MIT 许可，见 [LICENSE](LICENSE)；如需在简历/文档中引用，请保留上游版权声明。
+- 版本演进与问题修复记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 
