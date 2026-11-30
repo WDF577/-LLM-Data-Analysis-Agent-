@@ -417,12 +417,29 @@ class OfflinePlanner:
         self._queue: List[str] = []
 
     # --------------------------------------------------------------- 生命周期
-    def bind(self, query: str, files: Optional[List[str]], session_dir: str | Path) -> None:
+    def bind(
+        self,
+        query: str,
+        files: Optional[List[str]],
+        session_dir: str | Path,
+        max_rounds: Optional[int] = None,
+    ) -> None:
         path = Path(files[0]) if files else None
         if path is None or not path.is_file():
             raise LLMError("offline 规划器需要至少一个可读的 CSV 数据文件")
         self.profile = Profile.build(path)
-        self._queue = self._build_steps(query)
+        steps = self._build_steps(query)
+        # 预算感知：轮数上限低于流水线长度时，按"可选性"依次裁掉图表步骤，
+        # 保住「加载 → 年度化 → 趋势 → 登记 → 报告」这条主干，避免跑到一半被截断。
+        if max_rounds and len(steps) > max_rounds:
+            for marker in ("第 7 步", "第 5 步", "第 6 步", "第 4 步"):
+                if len(steps) <= max_rounds:
+                    break
+                trimmed = [step for step in steps if marker not in step]
+                if len(trimmed) >= 3 and len(trimmed) < len(steps):
+                    steps = trimmed
+        self._queue = steps
+        self.trimmed_to = len(steps)
 
     def complete(self, system_prompt: str, prompt: str, *, max_tokens: Optional[int] = None, temperature: Optional[float] = None) -> str:
         if not self._queue:
@@ -578,10 +595,12 @@ print(missing.round(2).to_string())
 
         lines.append("## 一、核心结论")
         label = stats.get("unit_label", "单位")
+        period = stats.get("latest_year")
+        period_tag = f"（{period}）" if period else "（最近一期）"
         if "latest_rev_yi" in stats:
             direction = "增长" if stats.get("latest_growth", 0) >= 0 else "回落"
             lines.append(
-                f"最近一个完整年度（{stats['latest_year']}）营业收入为 **{stats['latest_rev_yi']:,.2f} {label}**，"
+                f"最近{period_tag}营业收入为 **{stats['latest_rev_yi']:,.2f} {label}**，"
                 f"较上年{direction} **{abs(stats.get('latest_growth', 0)):.2f}%**。"
             )
         if "cagr" in stats:
@@ -598,12 +617,12 @@ print(missing.round(2).to_string())
         lines.append("| 指标 | 数值 | 说明 |")
         lines.append("| --- | --- | --- |")
         if "latest_rev_yi" in stats:
-            lines.append(f"| 营业收入（{stats['latest_year']}） | {stats['latest_rev_yi']:,.2f} {label} | 最近完整年度收入规模 |")
+            lines.append(f"| 营业收入{period_tag} | {stats['latest_rev_yi']:,.2f} {label} | 最近一期收入规模 |")
             lines.append(f"| 营业收入同比 | {stats.get('latest_growth', 0):+.2f}% | 与上一年度对比 |")
         if "cagr" in stats:
             lines.append(f"| 收入 CAGR | {stats['cagr']:.2f}% | {min(stats['years'])}–{max(stats['years'])} 年复合增速 |")
         if "latest_net_yi" in stats:
-            lines.append(f"| 净利润（{stats['latest_year']}） | {stats['latest_net_yi']:,.2f} {label} | 归母净利润口径 |")
+            lines.append(f"| 净利润{period_tag} | {stats['latest_net_yi']:,.2f} {label} | 归母净利润口径 |")
         if "net_margin_latest" in stats:
             lines.append(f"| 净利率 | {stats['net_margin_latest']:.2f}% | 净利润 / 营业收入 |")
         if "gross_margin_latest" in stats:

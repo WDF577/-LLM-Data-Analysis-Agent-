@@ -108,7 +108,10 @@ class DataAnalysisAgent:
         executor = CodeExecutor(session_dir, timeout=self.settings.request_timeout)
         bind = getattr(self.client, "bind", None)
         if callable(bind):
-            bind(query, file_list, session_dir)
+            try:
+                bind(query, file_list, session_dir, max_rounds=self.settings.max_rounds)
+            except TypeError:  # 兼容不认识 max_rounds 的客户端
+                bind(query, file_list, session_dir)
 
         self._log("=" * 68)
         self._log(f"DataPilot 启动 | provider={self.settings.resolved_provider()} | 最大轮数={self.settings.max_rounds}")
@@ -128,6 +131,12 @@ class DataAnalysisAgent:
             rounds_used = round_index
             rounds_left = self.settings.max_rounds - round_index + 1
             system_prompt = render_code_prompt(executor.environment_summary(), rounds_left)
+            if rounds_left <= 1:
+                # 预算保护：最后一轮只收尾，避免"跑满了但没出报告"
+                system_prompt += (
+                    "\n\n⚠️ 这是最后一轮：不要再做新的探索或绘图，"
+                    "直接输出 action: analysis_complete 与完整的 final_report。"
+                )
             prompt = self._render_history(history)
 
             round_started = time.time()

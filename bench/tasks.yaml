@@ -1,0 +1,80 @@
+# 评测任务表：每份数据配 1–2 条真实需求，标注"合格"的最低标准。
+#
+# 字段说明：
+#   id          任务编号
+#   dataset     数据集文件名（bench/datasets/ 下）
+#   query       真实用户会怎么说（故意保留模糊性，不写成 prompt）
+#   min_charts  合格线要求的最少图表数
+#   must_have   报告里必须出现的词（用来判断"有没有真的算这个东西"）
+#   note        这条任务想考什么
+
+tasks:
+  - id: T01
+    dataset: 01-financial-clean.csv
+    query: 输出五个关键财务指标并绘制图表，最后生成一份分析汇报
+    min_charts: 3
+    must_have: ["营业收入", "净利"]
+    note: 标准财务分析；考年报口径识别与多图产出
+
+  - id: T02
+    dataset: 01-financial-clean.csv
+    query: 分析近十年毛利率和净利率的变化，说明数据口径有没有问题
+    min_charts: 1
+    must_have: ["毛利率", "净利率"]
+    note: 考"会不会质疑口径"（混了季报的数据）
+
+  - id: T03
+    dataset: 02-sales-clean.csv
+    query: 按月拆解销售额与利润率，找出季节性规律和增长最快的月份
+    min_charts: 2
+    must_have: ["销售额", "利润率"]
+    note: 非财务数据 + 季节性分析
+
+  - id: T04
+    dataset: 02-sales-clean.csv
+    query: 对比各年同月销售额，给出运营建议
+    min_charts: 2
+    must_have: ["销售额"]
+    note: 同环比对比 + 结论输出
+
+  - id: T05
+    dataset: 03-dirty-mixed.csv
+    query: 清洗这份数据并计算每月的销售额与毛利率趋势
+    min_charts: 1
+    must_have: ["销售额"]
+    note: 脏数据：列名带空格、日期三种格式、20% 缺失、末行合计
+
+  - id: T06
+    dataset: 04-gbk-sales.csv
+    query: 计算毛利率趋势并画图
+    min_charts: 1
+    must_have: ["毛利率"]
+    note: GBK 编码，考编码回退链
+
+  - id: T07
+    dataset: 05-wide-table.csv
+    query: 从 40 个指标里找出波动最大的 5 个，并画图对比
+    min_charts: 1
+    must_have: ["指标"]
+    note: 宽表，考"先打印列名再动手"
+
+  - id: T08
+    dataset: 06-tiny-sample.csv
+    query: 做描述性统计并说明这份数据的分析局限
+    min_charts: 0
+    must_have: ["销售额"]
+    note: 极小样本，考会不会硬画结论
+
+  - id: T09
+    dataset: 07-no-date.csv
+    query: 按品类对比销售额与毛利率，找出最赚钱的品类
+    min_charts: 1
+    must_have: ["销售额", "品类"]
+    note: 无时间列，考降级路径
+
+  - id: T10
+    dataset: 01-financial-clean.csv
+    query: 如果这份数据同时包含年报和季报，你会怎么处理？处理完再输出三个指标
+    min_charts: 1
+    must_have: ["年报"]
+    note: 显式考口径判断（对照 T01，看提示词是否影响口径处理）

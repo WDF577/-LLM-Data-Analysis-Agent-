@@ -15,6 +15,7 @@ venv/
 outputs/
 outputs*/
 _runs/
+bench/results/*/sessions/
 
 # 环境变量与密钥
 .env

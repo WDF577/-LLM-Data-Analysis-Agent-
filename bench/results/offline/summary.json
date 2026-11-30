@@ -1,0 +1,14 @@
+{
+  "tasks": 10,
+  "ok": 9,
+  "partial": 1,
+  "failed": 0,
+  "error": 0,
+  "completion_rate": 0.9,
+  "median_duration_s": 1.4,
+  "max_duration_s": 4.3,
+  "avg_rounds": 8,
+  "avg_charts": 4.2,
+  "total_failed_execs": 3,
+  "total_tokens": 0
+}

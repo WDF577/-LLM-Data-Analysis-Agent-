@@ -1,0 +1,6 @@
+﻿task_id,dataset,query,provider,status,rounds,duration,charts,report_chars,failed_execs,keywords_found,missing_keywords,tokens,session,error
+T01,01-financial-clean.csv,输出五个关键财务指标并绘制图表，最后生成一份分析汇报,openai,ok,5,54.8,3,1669,0,营业收入/净利,,48035,D:\deepseek-harness\work place\datapilot\bench\results\openai\sessions\T01-01-financial-clean,
+T05,03-dirty-mixed.csv,清洗这份数据并计算每月的销售额与毛利率趋势,openai,ok,6,30.2,2,1355,0,销售额,,29316,D:\deepseek-harness\work place\datapilot\bench\results\openai\sessions\T05-03-dirty-mixed,
+T07,05-wide-table.csv,从 40 个指标里找出波动最大的 5 个，并画图对比,openai,ok,5,26.2,3,2277,0,指标,,21447,D:\deepseek-harness\work place\datapilot\bench\results\openai\sessions\T07-05-wide-table,
+T08,06-tiny-sample.csv,做描述性统计并说明这份数据的分析局限,openai,ok,5,28.1,2,2507,0,销售额,,19630,D:\deepseek-harness\work place\datapilot\bench\results\openai\sessions\T08-06-tiny-sample,
+T09,07-no-date.csv,按品类对比销售额与毛利率，找出最赚钱的品类,openai,ok,5,43.6,2,2064,0,销售额/品类,,21687,D:\deepseek-harness\work place\datapilot\bench\results\openai\sessions\T09-07-no-date,
