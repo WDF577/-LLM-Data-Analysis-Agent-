@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# 虚拟环境
+.venv/
+venv/
+.venvs/
+
+# 分析产物
+outputs/
+_runs/
+
+# 环境变量与密钥
+.env
+.env.local
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 测试与缓存
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
